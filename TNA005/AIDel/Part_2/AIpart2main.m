@@ -129,7 +129,7 @@ rmse_test = sqrt(mean((Y_test - y_test_pred).^2))
 rmse_train_here = rmse(Y_train,y_train_pred)
 %% Model med flera parameter linjär regression
 clear
-load AIStuff\Part_2\AutoDataSet.mat
+load AutoDataSet.mat
 
 X_train = [ones(size(X_train,1),1),X_train,X_train(:,2),X_train(:,3),X_train(:,4),X_train(:,5)];
 X_test = [ones(size(X_test,1),1), X_test, X_test(:,2),X_test(:,3),X_test(:,4),X_test(:,5)]
@@ -159,8 +159,8 @@ rmse_test = sqrt(mean((Y_test - y_test_pred).^2))
 rmse_train_here = rmse(Y_train,y_train_pred)
 %%
 clear
-load AIStuff\Part_2\usps_nn50_20_10.mat
-load AIStuff\Part_2\uspsDigits.mat
+load usps_nn50_20_10.mat
+load uspsDigits.mat
 x = linspace(-5,5,200);
 subplot(2,2,1); 
 y1 = sigmo(x);
@@ -198,7 +198,7 @@ end
 acc = (correct_counts ./ total_counts) * 100;
 total_correct = sum(correct_counts);
 total_samples = sum(total_counts);
-total_accuracy = (total_correct / total_samples) * 100;
+total_accuracy = (total_correct / total_samples) * 100
 for digit = 0:9
     fprintf('Digit %d: Correct %d / %d (%.2f%%)\n', digit, correct_counts(digit + 1), total_counts(digit + 1), acc(digit + 1));
 end
