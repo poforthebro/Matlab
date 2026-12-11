@@ -13,7 +13,7 @@ Phi = [-y(1:end-1), u(1:end-1)];
 % theta = Phi \ Y;
 theta = inv(Phi'*Phi) * Phi' * Y;
 % R^-1 * f = Theta
-%sum of phi and yt
+%sum of phi and yt = Rn
 %sum of phi and phi transpose
 %scaling factor cancels out, n-1* (1/n-1)
 end
